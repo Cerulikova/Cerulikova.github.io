@@ -772,6 +772,52 @@
 					kebyže to stihnem do prezentovania projektového semináru.
 				</div>
 			</details>
+			<details>
+				<summary>30.11.2026 - návrh generátora úloh</summary>
+				<div class="diaryEntry">
+					Úprimne povedané, myslela som si, že už stihnem z toho generátora aj niečo reálne naprogramovať. Ale tak
+					ako vždy som zabudla na to, že pred tým, ako môžem začať programovať, musím vedieť, čo vlastne chcem 
+					naprogramovať. A keď som nad tým začala rozmýšlať, ukázalo sa, že to nie je práca na jedno popoludnie.
+					<br><br>
+					Najprv som si spísala, čo všetko obsahuje PDDL doména a problém a čo z toho potrebujem, aby definoval 
+					používateľ na vstupe. Veci, ktoré sú nezávislé od hry, ktorú chceme popísať (ako <em>:requirements</em> alebo
+					metrika, ktorú bude plánovač používať) v stupnom súbore nebudú, ale generátor ich doplní automaticky. Všetko
+					ostatné musí definovať používateľ. Keďže doména je pre jednu hru nemenná, zvažovala som, že by som ju mohla
+					považovať za jeden zo vstupných súborov a ostatné informácie brať zo vstupného textového súboru. Keď som si
+					však snažila rozpísať, čo potrebujem, aby mi ten vstupný súbor obsahoval, prišla som na to, že veľa vecí, čo
+					sú v doméne, aj tak budú musieť byť duplicitne aj vo vstupnom súbore, lebo k nim potrenujem doplniť nejakú
+					informáciu. Takže toto som zavrhla a nakoniec budem mať len jeden vstupný súbor, kde bude všetko a doména aj
+					náhodný problém sa vygenerujú z neho. Zatiaľ som navrhla formát tohto vstupného súboru, ako textového
+					dokumentu, ale som si nie istá, či je to vhodná reprezentácia ak budeme pracovať s nejakou veľkou hrou. Musím
+					sa o tom poradiť zo školiteľom. Zároveň by som však určite chcela, aby načítanie tohto súboru mala na
+					starosti jedna osobitná trieda, ktorá si informácie z neho úloží a bude ich poskytovať ostatným triedam. To
+					verím, že zabezpečí to, že ak nezmeníme obsah vstupného súboru, ale len jeho fromát, tak stačí vykonať zmeny,
+					len v tejto jednej triede.
+					<br><br>
+					Okrem vstupu som sa snažila predstaviť si jednotlivé kroky môjho algoritmu a aké triedy budem potrebovať.
+					Nakoniec sa ukázalo, že budem potrebovať triedy nie len pre generátor domény, generátor problému, gentický
+					algoritmus ..., ale aj triedy, ktoré budú predstavovať jednotlivé prvky domény a problému - typy, objekty,
+					definície akcií, akcie, predikáty, litrály. No bude ich dosť, ale asi bude lepšie mať vytvorenú len jednu
+					inštanciu pre typ <em>character</em> a v každom objekte, ktorý je tohto typu naň mať referenciu, ako mať
+					v každom objekte string, akého typu je.
+					<br><br>
+					Keď som rozmýšlala, ako generovať nadväzujúce úlohy, prišla som k istému problému. Hráč skončí jednu, úlohu a
+					je niekde. Napríklad v lese. Ďalšiu úlohu mu má dať iná postava, tk čo teraz. Iba sa mu tá úloha objaví? Bolo
+					by asi slušnejšie, keby si po tú úlohu ide k jej zadávateľovi a až keď sa s ním porozpráva, sa mu objaví nové
+					zadanie. To ale znamená, že hráč zmenil svoju polohu. Keďže generujeme offline, nevieme vytvoriť úlohu na
+					základe toho, kde čo sa deje počas runtimeu. Generátor vezme stav, ktorý bol po skončení prvej úlohy a na
+					základe neho vygeneruje druhú úlohu. Takže, ak chcem toto ošetriť, musím na vstup dať obmedzenie, že obsahuje
+					predikát <em>(at ?ch - character ?l - location)</em> (ch je na mieste l) a potom môžem vždy pred generovaním
+					úlohy upraiť stav sveta, tak, že hráč je na rovnakom mieste ako zadávateľ úlohy. Čo ak generátor zvolí
+					zadávateľa ku ktorému sa hráč zo svojej pôvodnej pozície nevie dostať? Spustím kontrolný plánovací problém,
+					ktorý to overí. Čo ak je to možné, ale hráč musí vykonať zložitejšiu sériu akcií, než len presun z miesta na
+					miesto. Dať ďalšie obmedzenie, že musí byť predikát <em>go</em> a v tomto prípade dovoliť len použitie tohto
+					predikátu? Čo ak zadávateľ chce mať aj osobitný predikát na plávanie, lietanie, ...? Dať zadávateľovi za 
+					ďalší parameter vstupu, ktoré akcie môžu byť použité na presun? Trvať na tom, že sa v stave sveta zmenila len
+					pozícia hráča? Nespôsobí takýto veľký cieľ pomalé vyhodnotenie plánovacieho problému? Musím sa o tom poradiť
+					zo školiteľom.
+				</div>
+			</details>
 			<!--<details>
 				<summary>Testovací vstup</summary>
 				<div class="diaryEntry">
