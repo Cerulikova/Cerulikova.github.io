@@ -73,6 +73,37 @@ HopperQuest:
 	(buy mage hopper gold_coin old_book mill)
 	; cost = 8 (unit cost)
 
+HopperCost (2. funkcia):
+	1. riešenie
+	(go hopper mill village)
+	(go hopper village shop)
+	(steal hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(buy mage hopper gold_coin old_book mill)
+
+	2. riešenie
+	(go hopper mill village)
+	(go hopper village shop)
+	(attack_character hopper shopkeeper shop)
+	(kill hopper shopkeeper shop)
+	(take hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(attack_character hopper mage mill)
+	(player_give hopper mage old_book mill)
+	(kill hopper mage mill)
+	(take hopper mage gold_coin mill)
+
+	3. riešenie
+	(steal hopper mage gold_coin mill)
+	(go hopper mill village)
+	(go hopper village shop)
+	(steal hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(player_give hopper mage old_book mill)
+
 QUEST 2: Learn about a note
 	* generujem 3 riešenia
 Hopper:
@@ -109,6 +140,21 @@ HopperQuest:
 	(collect hopper list shop)
 	(read hopper list note)
 	; cost = 4 (unit cost)
+
+HopperCost (2. Funkcia):
+	1. riešenie
+	(go hopper mill village)
+	(spy hopper hunter note village)
+
+	2. riešenie
+	(go hopper mill village)
+	(talk hunter hopper note village)
+
+	3. riešenie
+	(go hopper mill village)
+	(go hopper village shop)
+	(collect hopper list shop)
+	(read hopper list note)
 
 QUEST 3: Werewolf problem
 	* generujem 3 riešenia
@@ -159,6 +205,23 @@ HopperQuest:
 	(scare_of hopper werewolf meadow)
 	(run_away werewolf meadow forest)
 	; cost = 5 (unit cost)
+
+	3. riešenie
+	-
+
+HopperCOst (2. Funkcia):
+	1. riešenie
+	(go hopper shop village)
+	(go hopper village meadow)
+	(attack_character hopper werewolf meadow)
+	(kill hopper werewolf meadow)
+
+	2. riešenie
+	(go hopper shop village)
+	(go hopper village meadow)
+	(attack_character hopper werewolf meadow)
+	(scare_of hopper werewolf meadow)
+	(run_away werewolf meadow forest)
 
 	3. riešenie
 	-
@@ -231,6 +294,29 @@ HopperQuest:
 	(cure hopper hunter med2 village)
 	; cost = 6 (unit cost)
 
+HopperCost (2. funkcia):
+	1. riešenie
+	(go hopper village mill)
+	(steal hopper mage med2 mill)
+	(go hopper mill village)
+	(cure hopper hunter med2 village)
+
+	2. riešenie
+	(give hunter hopper gold village)
+	(go hopper village mill)
+	(buy mage hopper med2 gold mill)
+	(go hopper mill village)
+	(cure hopper hunter med2 village)
+
+	3. riešenie
+	(go hopper village meadow)
+	(go hopper meadow forest)
+	(collect hopper med1 forest)
+	(go hopper forest meadow)
+	(go hopper meadow village)
+	(cure hopper hunter med1 village)
+
+
 *******************************************************************
 Vstupy pre plan_edit_distance.py:
 
@@ -277,6 +363,30 @@ oldBook2_3 = '''(go hopper mill village)
 	(go hopper shop village)
 	(go hopper village mill)
 	(buy mage hopper gold_coin old_book mill)'''
+oldBook3_1 = '''(go hopper mill village)
+	(go hopper village shop)
+	(steal hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(buy mage hopper gold_coin old_book mill)'''
+oldBook3_2 = '''(go hopper mill village)
+	(go hopper village shop)
+	(attack_character hopper shopkeeper shop)
+	(kill hopper shopkeeper shop)
+	(take hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(attack_character hopper mage mill)
+	(player_give hopper mage old_book mill)
+	(kill hopper mage mill)
+	(take hopper mage gold_coin mill)'''
+oldBook3_3 = '''(steal hopper mage gold_coin mill)
+	(go hopper mill village)
+	(go hopper village shop)
+	(steal hopper shopkeeper old_book shop)
+	(go hopper shop village)
+	(go hopper village mill)
+	(player_give hopper mage old_book mill)'''
 
 note1_1 = removeNumbers('''(go hopper mill village o_go n0 n1)
 	(spy hopper hunter note village o_spy n1 n2)''')
@@ -290,6 +400,14 @@ note2_1 = '''(go hopper mill village)
 note2_2 = '''(go hopper mill village)
 	(talk hunter hopper note village)'''
 note2_3 = '''(go hopper mill village)
+	(go hopper village shop)
+	(collect hopper list shop)
+	(read hopper list note)'''
+note3_1 = '''(go hopper mill village)
+	(spy hopper hunter note village)'''
+note3_2 = '''(go hopper mill village)
+	(talk hunter hopper note village)'''
+note3_3 = '''(go hopper mill village)
 	(go hopper village shop)
 	(collect hopper list shop)
 	(read hopper list note)'''
@@ -313,6 +431,15 @@ werewolf2_1 = '''(go hopper shop village)
 	(attack_character hopper werewolf meadow)
 	(kill hopper werewolf meadow)'''
 werewolf2_2 = '''(go hopper shop village)
+	(go hopper village meadow)
+	(attack_character hopper werewolf meadow)
+	(scare_of hopper werewolf meadow)
+	(run_away werewolf meadow forest)'''
+werewolf3_1 = '''(go hopper shop village)
+	(go hopper village meadow)
+	(attack_character hopper werewolf meadow)
+	(kill hopper werewolf meadow)'''
+werewolf3_2 = '''(go hopper shop village)
 	(go hopper village meadow)
 	(attack_character hopper werewolf meadow)
 	(scare_of hopper werewolf meadow)
@@ -347,3 +474,18 @@ cureHunter2_3 = '''(give hunter hopper gold village)
 	(buy mage hopper med2 gold mill)
 	(go hopper mill village)
 	(cure hopper hunter med2 village)'''
+cureHunter3_1 = '''(go hopper village mill)
+	(steal hopper mage med2 mill)
+	(go hopper mill village)
+	(cure hopper hunter med2 village)'''
+cureHunter3_2 = '''(give hunter hopper gold village)
+	(go hopper village mill)
+	(buy mage hopper med2 gold mill)
+	(go hopper mill village)
+	(cure hopper hunter med2 village)'''
+cureHunter3_3 = '''(go hopper village meadow)
+	(go hopper meadow forest)
+	(collect hopper med1 forest)
+	(go hopper forest meadow)
+	(go hopper meadow village)
+	(cure hopper hunter med1 village)'''

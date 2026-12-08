@@ -1,0 +1,28 @@
+1. solution:
+(give adela hopper bow adela_house)
+Solution was repeated 3 times.
+
+2. solution:
+(steal hopper adela bow adela_house)
+Solution was repeated 2 times.
+
+3. solution:
+(go hopper adela_house village)
+(go hopper village shop)
+(buy shopkeeper hopper knife coin shop)
+Solution was repeated 2 times.
+
+4. solution:
+(go hopper adela_house village)
+(go hopper village meadow)
+(go hopper meadow forest)
+(collect hopper axe forest)
+Solution was repeated 2 times.
+
+5. solution:
+(attack_character spiderg0 shopkeeper shop)
+(kill spiderg0 shopkeeper shop)
+(go hopper adela_house village)
+(go hopper village shop)
+(take hopper shopkeeper knife shop)
+Solution was repeated 1 times.
